@@ -931,8 +931,8 @@ if (window.location.pathname === '/admin') {
             </form>
 
             <p className="chat-disclaimer">
-              Demo mode · Real AI connection is not active yet.
-            </p>
+  AI-powered by SUROVIX AI.
+</p>
 
           </section>
         )}
