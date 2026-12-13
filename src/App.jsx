@@ -277,7 +277,7 @@ function StudentToolsWorkspace({ responseMode, setResponseMode }) {
   )
 }
 function App() {
-
+const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   // SUROVIX AI VISITOR TRACKING
   useEffect(() => {
     let sessionId = localStorage.getItem('surovix-session-id')
@@ -610,7 +610,7 @@ if (window.location.pathname === '/admin') {
     <div className={`dashboard ${theme === 'light' ? 'light-theme' : ''}`}>
 
       {/* SIDEBAR */}
-      <aside className="sidebar">
+      <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
 
         <div className="brand">
           SUROVIX <span>AI</span>
@@ -625,7 +625,10 @@ if (window.location.pathname === '/admin') {
               className={`menu-item ${
                 activePage === item.name ? 'active' : ''
               }`}
-              onClick={() => setActivePage(item.name)}
+              onClick={() => {
+  setActivePage(item.name)
+  setMobileMenuOpen(false)
+}}
             >
               <span>{item.icon}</span>
               {item.name}
@@ -724,7 +727,10 @@ if (window.location.pathname === '/admin') {
             className={`menu-item ${
               activePage === 'Settings' ? 'active' : ''
             }`}
-            onClick={() => setActivePage('Settings')}
+            onClick={() => {
+  setActivePage('Settings')
+  setMobileMenuOpen(false)
+}}
           >
             <span>⚙</span>
             Settings
@@ -746,6 +752,13 @@ if (window.location.pathname === '/admin') {
       <main className="main-content">
 
         <header className="topbar">
+          <button
+  className="mobile-menu-toggle"
+  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+  aria-label="Toggle menu"
+>
+  ☰
+</button>
           <div className="breadcrumb">
             Workspace <span>/</span> {activePage}
           </div>
