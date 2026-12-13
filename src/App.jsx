@@ -7,6 +7,9 @@ import 'katex/dist/katex.min.css'
 import './App.css'
 import AdminDashboard from './AdminDashboard'
 import Settings from './Settings'
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://surovix-ai-backend.onrender.com'
 // =====================================
 // SUROVIX AI - STUDENT TOOLS WORKSPACE
 // =====================================
@@ -71,7 +74,7 @@ function StudentToolsWorkspace({ responseMode, setResponseMode }) {
         formData.append('pdf', pdfFile)
 
         response = await fetch(
-          'http://localhost:5000/api/student-tools/pdf',
+          `${API_BASE_URL}/api/student-tools/pdf`,
           {
             method: 'POST',
             body: formData,
@@ -79,7 +82,7 @@ function StudentToolsWorkspace({ responseMode, setResponseMode }) {
         )
       } else {
         response = await fetch(
-          'http://localhost:5000/api/student-tools',
+          `${API_BASE_URL}/api/student-tools`,
           {
             method: 'POST',
             headers: {
@@ -292,7 +295,7 @@ function App() {
     const source =
       params.get('utm_source') || document.referrer || 'Direct'
 
-    fetch('http://localhost:5000/api/analytics/visit', {
+    fetch(`${API_BASE_URL}/api/analytics/visit`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -477,7 +480,7 @@ setIsLoading(true)
   try {
     const controller = new AbortController()
 setAbortController(controller)
-    const response = await fetch('http://localhost:5000/api/chat', {
+    const response = await fetch(`${API_BASE_URL}/api/chat`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
