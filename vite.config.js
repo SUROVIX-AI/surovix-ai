@@ -1,7 +1,33 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.png', 'pwa-512x512.png'],
+      manifest: {
+        name: 'SUROVIX AI',
+        short_name: 'SUROVIX',
+        description: 'One Platform. Every Possibility.',
+        theme_color: '#0b1020',
+        background_color: '#0b1020',
+        display: 'standalone',
+        orientation: 'portrait',
+        start_url: '/',
+        scope: '/',
+        icons: [
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any'
+          }
+        ]
+      }
+    })
+  ],
 })
