@@ -277,7 +277,48 @@ function StudentToolsWorkspace({ responseMode, setResponseMode }) {
   )
 }
 function App() {
-const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [installPrompt, setInstallPrompt] = useState(null)
+const [isInstalled, setIsInstalled] = useState(false)
+const [showInstallHelp, setShowInstallHelp] = useState(false)
+
+useEffect(() => {
+  const handleBeforeInstall = (event) => {
+    event.preventDefault()
+    setInstallPrompt(event)
+  }
+
+  const handleInstalled = () => {
+    setIsInstalled(true)
+    setInstallPrompt(null)
+  }
+
+  window.addEventListener('beforeinstallprompt', handleBeforeInstall)
+  window.addEventListener('appinstalled', handleInstalled)
+
+  return () => {
+    window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
+    window.removeEventListener('appinstalled', handleInstalled)
+  }
+}, [])
+
+const handleInstallApp = async () => {
+  if (!installPrompt) {
+    setShowInstallHelp(true)
+    return
+  }
+
+  installPrompt.prompt()
+
+  const { outcome } = await installPrompt.userChoice
+
+  if (outcome === 'accepted') {
+    setIsInstalled(true)
+  }
+
+  setInstallPrompt(null)
+}
+
   // SUROVIX AI VISITOR TRACKING
   useEffect(() => {
     let sessionId = localStorage.getItem('surovix-session-id')
@@ -801,7 +842,43 @@ if (window.location.pathname === '/admin') {
               </p>
             </div>
 
-            <form className="ai-search" onSubmit={handleSubmit}>
+<div className="install-app-section">
+  {isInstalled ? (
+    <p className="install-success">
+      ✓ SUROVIX AI is installed on this device.
+    </p>
+  ) : (
+    <button
+      type="button"
+      className="install-app-btn"
+      onClick={handleInstallApp}
+    >
+      ↓ Install SUROVIX AI
+    </button>
+  )}
+
+  {showInstallHelp && (
+    <div className="install-help">
+      <p><strong>Install SUROVIX AI</strong></p>
+      <p>
+        Android / Desktop: Open your browser menu and select
+        "Install app" or "Add to Home Screen".
+      </p>
+      <p>
+        iPhone: Open this website in Safari, tap the Share icon,
+        then select "Add to Home Screen".
+      </p>
+      <button
+        type="button"
+        onClick={() => setShowInstallHelp(false)}
+      >
+        Got it
+      </button>
+    </div>
+  )}
+</div>
+
+<form className="ai-search" onSubmit={handleSubmit}>
               <span className="search-icon">✧</span>
 
               <input
